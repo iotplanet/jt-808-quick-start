@@ -1,0 +1,15 @@
+# 在本地构建应用镜像时，通过 -f compose.yaml -f compose.local.yaml 加载。
+services:
+  server-blocking:
+    image: ${COMPOSE_PROJECT_NAME}-server-blocking:latest
+    pull_policy: never
+    build:
+      context: ../jt-808-server-quick-start-with-storage-blocking
+      dockerfile: docker/Dockerfile
+
+  server-nonblocking:
+    image: ${COMPOSE_PROJECT_NAME}-server-nonblocking:latest
+    pull_policy: never
+    build:
+      context: ../jt-808-server-quick-start-with-storage-nonblocking
+      dockerfile: docker/Dockerfile
